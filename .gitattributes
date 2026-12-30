@@ -1,0 +1,21 @@
+# Normalize all text files to LF across Windows, Linux, and Colab/Kaggle
+* text=auto eol=lf
+
+# Explicit shell & Windows batch overrides
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files (never normalize line endings)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.parquet binary
+*.safetensors binary
+*.pt binary
+*.bin binary
+*.woff2 binary

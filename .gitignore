@@ -1,0 +1,79 @@
+# Environment & secrets
+.env*
+!.env.example
+
+# Python & uv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Frontend (Next.js / Node)
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+
+# ML weights, checkpoints & archives
+*.zip
+*.tar.gz
+*.7z
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.gguf
+*.onnx
+
+# Large chart images, CSV/data dumps & generated runs
+runs/
+data/
+datasets/
+artifacts/
+exports/
+tmp/
+*.csv
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.webp
+!frontend/public/**/*.png
+!frontend/public/**/*.jpg
+!frontend/public/**/*.webp
+
+# Multica in_place runtime files (auto-managed — never commit)
+.multica/
+.agents/rules/multica-runtime-*.md
+.agents/skills/multica-platform/
+.claude/settings.local.json
+
+# OS & IDE junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
