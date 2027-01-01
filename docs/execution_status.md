@@ -4,7 +4,7 @@ Single source of truth for **Trading Vision** execution progress across **Stages
 
 - **Status Legend:** `DONE` (verified & committed) | `IN_PROGRESS` (active approved sub-phase) | `BLOCKED` (missing prerequisite/decision) | `PENDING` (locked until prior gates clear)
 - **Update Rule:** Each completed sub-phase updates **ONLY** its own active row (`Status = DONE`, `Commit = pending-sha`). The immediately following sub-phase may backfill the 7-char Git SHA from `git log --grep="phase-X.Y" -1 --format=%h` into the prior `DONE` row's `Commit` cell.
-- **Current Progress:** `2 / 120` sub-phases complete (`1.1`, `1.2`) | **Next Locked Sub-Phase:** `Trading Vision Phase 1.3`
+- **Current Progress:** `3 / 120` sub-phases complete (`1.1`–`1.3`) | **Next Locked Sub-Phase:** `Trading Vision Phase 1.4`
 
 ---
 
@@ -15,8 +15,8 @@ Single source of truth for **Trading Vision** execution progress across **Stages
 | ID | Sub-Phase | Target Scope | Status | Commit | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1.1 | Monorepo Skeleton & Git Initialization | Root layout, `.gitignore`, `.gitattributes`, `README.md`, `origin/main` | DONE | `75461cb` | 16 tracked files verified on `origin/main` |
-| 1.2 | `AGENTS.md` Rulebook & Execution Status Tracker | Root `AGENTS.md` governance rulebook & 120-row `docs/execution_status.md` | DONE | `pending-sha` | Backfill SHA in Phase 1.3; `docs/.gitkeep` cleaned |
-| 1.3 | Backend `uv` + Python 3.12 + FastAPI Bootstrap | `backend/pyproject.toml`, `uv.lock`, FastAPI app shell & `/health` | PENDING | — | Strict `uv`-only setup (no Anaconda `pip`) |
+| 1.2 | `AGENTS.md` Rulebook & Execution Status Tracker | Root `AGENTS.md` governance rulebook & 120-row `docs/execution_status.md` | DONE | `0a2eccf` | Backfill SHA in Phase 1.3; `docs/.gitkeep` cleaned |
+| 1.3 | Backend `uv` + Python 3.12 + FastAPI Bootstrap | `backend/pyproject.toml`, `uv.lock`, FastAPI app shell & `/health` | DONE | `pending-sha` | uv-managed Python 3.12, FastAPI `/health`, pytest + ruff passing; `backend/tests/.gitkeep` cleaned |
 | 1.4 | Frontend Next.js + Tailwind + Zustand + KLineChart Bootstrap | `frontend/package.json`, App Router (TS strict), KLineChart base mount | PENDING | — | Apache 2.0 charting baseline |
 | 1.5 | Env Contracts & Cloud Free-Tier Provisioning Spec | `.env.example`, `backend/core/config.py` (Pydantic Settings), setup guide | PENDING | — | Neon, R2, Qdrant, Notion placeholders |
 | 1.6 | Neon PostgreSQL Async Pool & Alembic Migrations | `backend/core/db.py` (async SQLAlchemy), Alembic config & base schema | PENDING | — | Zero local Postgres; SSL enforced |
