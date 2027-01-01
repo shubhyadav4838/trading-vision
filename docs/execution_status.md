@@ -4,7 +4,7 @@ Single source of truth for **Trading Vision** execution progress across **Stages
 
 - **Status Legend:** `DONE` (verified & committed) | `IN_PROGRESS` (active approved sub-phase) | `BLOCKED` (missing prerequisite/decision) | `PENDING` (locked until prior gates clear)
 - **Update Rule:** Each completed sub-phase updates **ONLY** its own active row (`Status = DONE`, `Commit = pending-sha`). The immediately following sub-phase may backfill the 7-char Git SHA from `git log --grep="phase-X.Y" -1 --format=%h` into the prior `DONE` row's `Commit` cell.
-- **Current Progress:** `4 / 120` sub-phases complete (`1.1`–`1.4`) | **Next Locked Sub-Phase:** `Trading Vision Phase 1.5`
+- **Current Progress:** `5 / 120` sub-phases complete (`1.1`–`1.5`) | **Next Locked Sub-Phase:** `Trading Vision Phase 1.6`
 
 ---
 
@@ -17,8 +17,8 @@ Single source of truth for **Trading Vision** execution progress across **Stages
 | 1.1 | Monorepo Skeleton & Git Initialization | Root layout, `.gitignore`, `.gitattributes`, `README.md`, `origin/main` | DONE | `75461cb` | 16 tracked files verified on `origin/main` |
 | 1.2 | `AGENTS.md` Rulebook & Execution Status Tracker | Root `AGENTS.md` governance rulebook & 120-row `docs/execution_status.md` | DONE | `0a2eccf` | Backfill SHA in Phase 1.3; `docs/.gitkeep` cleaned |
 | 1.3 | Backend `uv` + Python 3.12 + FastAPI Bootstrap | `backend/pyproject.toml`, `uv.lock`, FastAPI app shell & `/health` | DONE | `b5c49e0` | uv-managed Python 3.12, FastAPI `/health`, pytest + ruff passing; `backend/tests/.gitkeep` cleaned |
-| 1.4 | Frontend Next.js + Tailwind + Zustand + KLineChart Bootstrap | `frontend/package.json`, App Router (TS strict), KLineChart base mount | DONE | `pending-sha` | Next.js 16 + Tailwind v4 + Zustand v5 + KLineCharts v10 (Apache 2.0) shell, /api & /health proxy rewrites, tsc + build passing; `frontend/.gitkeep` cleaned |
-| 1.5 | Env Contracts & Cloud Free-Tier Provisioning Spec | `.env.example`, `backend/core/config.py` (Pydantic Settings), setup guide | PENDING | — | Neon, R2, Qdrant, Notion placeholders |
+| 1.4 | Frontend Next.js + Tailwind + Zustand + KLineChart Bootstrap | `frontend/package.json`, App Router (TS strict), KLineChart base mount | DONE | `60c5a43` | Next.js 16 + Tailwind v4 + Zustand v5 + KLineCharts v10 (Apache 2.0) shell, /api & /health proxy rewrites, tsc + build passing; `frontend/.gitkeep` cleaned |
+| 1.5 | Env Contracts & Cloud Free-Tier Provisioning Spec | `.env.example`, `backend/core/config.py` (Pydantic Settings), setup guide | DONE | `pending-sha` | Typed pydantic-settings contract, ALERT_ONLY & live-key guards, .env.example, cloud provisioning guide; `backend/core/.gitkeep` cleaned |
 | 1.6 | Neon PostgreSQL Async Pool & Alembic Migrations | `backend/core/db.py` (async SQLAlchemy), Alembic config & base schema | PENDING | — | Zero local Postgres; SSL enforced |
 | 1.7 | Cloudflare R2 Object Storage Client | `backend/core/storage.py` (S3-compatible upload, presigned URLs, SHA-256) | PENDING | — | Permanent screenshot archival layer |
 | 1.8 | Qdrant Cloud Vector Client & Collection Schemas | `backend/core/vector.py`, multimodal & text collection definitions | PENDING | — | Cloud-only vector store |
